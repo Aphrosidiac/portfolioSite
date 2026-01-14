@@ -294,7 +294,7 @@ footer {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-top: 80px;
+  padding-top: 120px;
   position: relative;
 }
 
@@ -791,8 +791,8 @@ footer {
 .form-group textarea {
   width: 100%;
   padding: 1.1rem 1.3rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--card-border);
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid var(--border-color);
   color: white;
   font-family: inherit;
   border-radius: 8px;
@@ -800,12 +800,26 @@ footer {
   transition: all 0.3s var(--transition-smooth);
 }
 
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.form-group select option {
+  background: #1a1a1a;
+  color: white;
+  padding: 0.5rem;
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
   border-color: var(--accent-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(30, 30, 30, 0.95);
   box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
 }
 

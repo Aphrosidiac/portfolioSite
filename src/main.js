@@ -62,13 +62,13 @@ let lastScroll = 0
 
 window.addEventListener('scroll', () => {
   const currentScroll = window.scrollY
-  
+
   if (currentScroll > 100) {
     header.classList.add('scrolled')
   } else {
     header.classList.remove('scrolled')
   }
-  
+
   lastScroll = currentScroll
 })
 
@@ -88,7 +88,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Google Sheets Form Integration
 // IMPORTANT: Replace this URL with your deployed Google Apps Script Web App URL
-const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpg-ipuB8Vcteozu-yLUunxcd175Rh5OmIGHZMatCrXO3BO7HXgzYvAHzQ0FRwPUr-/exec'
 
 const contactForm = document.getElementById('contactForm')
 const submitBtn = document.getElementById('submitBtn')
@@ -97,7 +97,7 @@ const formMessage = document.getElementById('formMessage')
 if (contactForm) {
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault()
-    
+
     // Get form data
     const formData = new FormData(contactForm)
     const data = {
@@ -109,13 +109,13 @@ if (contactForm) {
       message: formData.get('message'),
       timestamp: new Date().toISOString()
     }
-    
+
     // Show loading state
     submitBtn.disabled = true
     submitBtn.querySelector('.btn-text').style.display = 'none'
     submitBtn.querySelector('.btn-loading').style.display = 'inline'
     formMessage.style.display = 'none'
-    
+
     try {
       // Send to Google Sheets
       const response = await fetch(GOOGLE_SCRIPT_URL, {
@@ -126,18 +126,18 @@ if (contactForm) {
         },
         body: JSON.stringify(data)
       })
-      
+
       // Show success message
       formMessage.textContent = 'Thank you! We\'ll get back to you within 24 hours.'
       formMessage.className = 'form-message success'
       formMessage.style.display = 'block'
-      
+
       // Reset form
       contactForm.reset()
-      
+
       // Track submission (optional - you can add analytics here)
       console.log('Form submitted successfully:', data)
-      
+
     } catch (error) {
       console.error('Form submission error:', error)
       formMessage.textContent = 'Something went wrong. Please try again or email us directly.'
