@@ -43,16 +43,18 @@ document.querySelectorAll('[data-scroll]').forEach(el => {
 
 // Parallax Effect for Hero
 const heroBg = document.querySelector('.hero-bg img')
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY
-  if (scrollY < window.innerHeight) {
-    gsap.to(heroBg, {
-      y: scrollY * 0.5,
-      ease: 'none',
-      duration: 0
-    })
-  }
-})
+if (heroBg) {
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY
+    if (scrollY < window.innerHeight) {
+      gsap.to(heroBg, {
+        y: scrollY * 0.5,
+        ease: 'none',
+        duration: 0
+      })
+    }
+  })
+}
 
 // Header Scroll Effect
 const header = document.querySelector('header')
@@ -61,15 +63,93 @@ let lastScroll = 0
 window.addEventListener('scroll', () => {
   const currentScroll = window.scrollY
   
-  if (currentScroll > 50) {
-    header.style.background = 'rgba(5, 5, 5, 0.8)'
-    header.style.backdropFilter = 'blur(10px)'
+  if (currentScroll > 100) {
+    header.classList.add('scrolled')
   } else {
-    header.style.background = 'transparent'
-    header.style.backdropFilter = 'none'
+    header.classList.remove('scrolled')
   }
   
   lastScroll = currentScroll
 })
 
-console.log('Automation Lab Initialized')
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault()
+    const target = document.querySelector(this.getAttribute('href'))
+    if (target) {
+      lenis.scrollTo(target, {
+        offset: -100,
+        duration: 1.5
+      })
+    }
+  })
+})
+
+// Google Sheets Form Integration
+// IMPORTANT: Replace this URL with your deployed Google Apps Script Web App URL
+const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'
+
+const contactForm = document.getElementById('contactForm')
+const submitBtn = document.getElementById('submitBtn')
+const formMessage = document.getElementById('formMessage')
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    
+    // Get form data
+    const formData = new FormData(contactForm)
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      company: formData.get('company') || 'N/A',
+      budget: formData.get('budget') || 'Not specified',
+      service: formData.get('service'),
+      message: formData.get('message'),
+      timestamp: new Date().toISOString()
+    }
+    
+    // Show loading state
+    submitBtn.disabled = true
+    submitBtn.querySelector('.btn-text').style.display = 'none'
+    submitBtn.querySelector('.btn-loading').style.display = 'inline'
+    formMessage.style.display = 'none'
+    
+    try {
+      // Send to Google Sheets
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors', // Important for Google Apps Script
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+      })
+      
+      // Show success message
+      formMessage.textContent = 'Thank you! We\'ll get back to you within 24 hours.'
+      formMessage.className = 'form-message success'
+      formMessage.style.display = 'block'
+      
+      // Reset form
+      contactForm.reset()
+      
+      // Track submission (optional - you can add analytics here)
+      console.log('Form submitted successfully:', data)
+      
+    } catch (error) {
+      console.error('Form submission error:', error)
+      formMessage.textContent = 'Something went wrong. Please try again or email us directly.'
+      formMessage.className = 'form-message error'
+      formMessage.style.display = 'block'
+    } finally {
+      // Reset button state
+      submitBtn.disabled = false
+      submitBtn.querySelector('.btn-text').style.display = 'inline'
+      submitBtn.querySelector('.btn-loading').style.display = 'none'
+    }
+  })
+}
+
+console.log('AP Devotion - Custom Software Development')
